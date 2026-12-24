@@ -1,2 +1,1 @@
-# HackClub-events
-Projects from Hack Club's events
+Welcome to my explorable
