@@ -1,83 +1,299 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Carbon in a Soda Can</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
+      :root {
+        --ink: #17213b;
+        --cream: #fff8ed;
+        --sun: #ffd84d;
+        --mint: #64dfb4;
+        --blue: #5d7cff;
+        --can-red: #ef6262;
+        --can-dark: #b83232;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
       body {
-        font-family: Arial, sans-serif;
-        max-width: 700px;
-        margin: 40px auto;
-        padding: 0 20px;
-        color: #183153;
+        min-height: 100vh;
+        margin: 0;
+        padding: 48px 20px;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 12% 18%, rgba(255, 216, 77, 0.72) 0 80px, transparent 81px),
+          radial-gradient(circle at 88% 82%, rgba(100, 223, 180, 0.58) 0 110px, transparent 111px),
+          var(--cream);
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      main {
+        width: min(760px, 100%);
+        margin: 0 auto;
+        padding: clamp(24px, 5vw, 44px);
+        background: rgba(255, 255, 255, 0.88);
+        border: 3px solid var(--ink);
+        border-radius: 28px;
+        box-shadow: 12px 12px 0 var(--blue);
+      }
+
+      h1,
+      h2 {
+        font-family: "Archivo Black", sans-serif;
+        letter-spacing: -0.04em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 650px;
+        margin: 0 0 16px;
+        font-size: clamp(2.35rem, 8vw, 4.8rem);
+        line-height: 0.92;
+      }
+
+      h1::first-line {
+        color: var(--blue);
+      }
+
+      h2 {
+        margin: 24px 0 0;
+        padding: 14px 18px;
+        background: var(--sun);
+        border: 3px solid var(--ink);
+        border-radius: 14px;
+        box-shadow: 5px 5px 0 var(--ink);
+        font-size: clamp(1rem, 3vw, 1.35rem);
+        line-height: 1.2;
+      }
+
+      p {
+        line-height: 1.65;
+      }
+
+      .intro {
+        max-width: 620px;
+        font-size: 1.05rem;
+      }
+
+      .controls {
+        margin: 28px 0;
+        padding: 20px;
+        background: #edf1ff;
+        border: 2px solid var(--ink);
+        border-radius: 18px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 12px;
+        font-family: "DM Mono", monospace;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      input[type="range"] {
+        width: 100%;
+        height: 12px;
+        margin: 8px 0;
+        appearance: none;
+        background: linear-gradient(90deg, var(--mint), var(--sun), var(--can-red));
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        cursor: pointer;
+      }
+
+      input[type="range"]::-webkit-slider-thumb {
+        width: 28px;
+        height: 28px;
+        appearance: none;
+        background: white;
+        border: 3px solid var(--ink);
+        border-radius: 50%;
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+
+      input[type="range"]::-moz-range-thumb {
+        width: 24px;
+        height: 24px;
+        background: white;
+        border: 3px solid var(--ink);
+        border-radius: 50%;
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+
+      #temperatureLabel {
+        display: inline-block;
+        min-width: 56px;
+        margin-top: 10px;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 1.6rem;
+      }
+
+      .readout {
+        display: grid;
+        grid-template-columns: minmax(180px, 1fr) 210px;
+        align-items: center;
+        gap: 28px;
+        margin-top: 20px;
+      }
+
+      #result {
+        margin: 4px 0;
+        font-family: "Archivo Black", sans-serif;
+        font-size: clamp(1.8rem, 6vw, 3.2rem);
+        line-height: 1;
+        text-transform: uppercase;
+      }
+
+      .can-wrap {
+        display: grid;
+        place-items: center;
+        min-height: 220px;
       }
 
       .can {
         display: inline-block;
-        width: 100px;
-        height: 180px;
-        margin: 10px;
-        background: #ef6262;
-        border: 5px solid #183153;
-        border-radius: 18px 18px 12px 12px;
+        width: 112px;
+        height: 190px;
+        background: var(--can-red);
+        border: 5px solid var(--ink);
+        border-radius: 22px 22px 14px 14px;
         position: relative;
-        box-shadow: inset 0 8px 0 #b83232;
+        box-shadow:
+          inset 0 10px 0 var(--can-dark),
+          9px 9px 0 var(--sun);
+        transform: rotate(-3deg);
+        transition: opacity 180ms ease, transform 180ms ease;
       }
 
       .can::before {
         content: "SODA";
         position: absolute;
-        left: 0;
-        right: 0;
-        top: 75px;
+        left: 8px;
+        right: 8px;
+        top: 78px;
         color: white;
-        font-weight: bold;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 1.1rem;
+        letter-spacing: 0.12em;
         text-align: center;
+        transform: rotate(3deg);
+      }
+
+      .carbon-readout {
+        margin-top: 22px;
+        padding: 16px;
+        background: #f1f5ef;
+        border: 2px solid var(--ink);
+        border-radius: 14px;
+      }
+
+      .carbon-readout p {
+        margin: 0 0 10px;
+        font-family: "DM Mono", monospace;
+        font-size: 0.82rem;
+        font-weight: 500;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .bar-track {
+        width: 100%;
+        min-height: 34px;
+        background: white;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        overflow: hidden;
       }
 
       .bar {
         height: 30px;
-        background: #ef6262;
+        width: 12px;
+        background: var(--can-red);
+        border-right: 2px solid var(--ink);
         border-radius: 15px;
-        max-width: 600px;
+        max-width: 100%;
+        transition: width 180ms ease;
       }
 
-      input[type="range"] {
-        width: 100%;
+      small {
+        display: block;
+        margin-top: 22px;
+        color: #46516b;
+        font-family: "DM Mono", monospace;
+        font-size: 0.78rem;
+        line-height: 1.55;
       }
 
-      #result {
-        font-size: 1.5rem;
+      @media (max-width: 600px) {
+        body {
+          padding: 24px 12px;
+        }
+
+        main {
+          border-radius: 20px;
+          box-shadow: 7px 7px 0 var(--blue);
+        }
+
+        .readout {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .can-wrap {
+          min-height: 210px;
+        }
       }
     </style>
   </head>
   <body>
-    <h1>How much carbon leaves a soda can?</h1>
-    <p>
-      Warm soda holds less dissolved carbon dioxide, so more CO<sub>2</sub> escapes
-      when the can is opened. Move the slider to change the soda temperature.
-    </p>
+    <main>
+      <h1>How much carbon leaves a soda can?</h1>
+      <p class="intro">
+        Warm soda holds less dissolved carbon dioxide, so more CO<sub>2</sub> escapes
+        when the can is opened. Move the slider to change the soda temperature.
+      </p>
 
-    <label for="temperature">Soda temperature</label>
-    <input type="range" id="temperature" min="2" max="30" value="2">
-    <p><strong><span id="temperatureLabel">2</span>&deg;C</strong></p>
+      <div class="controls">
+        <label for="temperature">Soda temperature</label>
+        <input type="range" id="temperature" min="2" max="30" value="2">
+        <p><strong><span id="temperatureLabel">2</span>&deg;C</strong></p>
+      </div>
 
-    <p>Estimated CO<sub>2</sub> released:</p>
-    <p id="result"><strong><span id="carbonAmount">0.05</span> grams</strong></p>
+      <div class="readout">
+        <div>
+          <p>Estimated CO<sub>2</sub> released:</p>
+          <p id="result"><strong><span id="carbonAmount">0.05</span> grams</strong></p>
+        </div>
 
-    <div class="can" id="sodaCan" title="A 355 mL soda can"></div>
+        <div class="can-wrap">
+          <div class="can" id="sodaCan" title="A 355 mL soda can"></div>
+        </div>
+      </div>
 
-    <p>Carbon dioxide released</p>
-    <div class="bar" id="carbonBar" style="width: 12px"></div>
+      <div class="carbon-readout">
+        <p>Carbon dioxide released</p>
+        <div class="bar-track">
+          <div class="bar" id="carbonBar" style="width: 12px"></div>
+        </div>
+      </div>
 
-    <p>
       <small>
         Simple classroom estimate: a 355 mL can starts with about 2.7 grams of
         dissolved CO<sub>2</sub>; above 2&deg;C, warming is estimated to release
         an additional 1.5% of that amount per degree.
       </small>
-    </p>
 
-    <h2 id="verdict">Least released at this temperature</h2>
+      <h2 id="verdict">Least released at this temperature</h2>
+    </main>
 
     <script>
       const slider = document.getElementById("temperature");
@@ -97,6 +313,7 @@
         carbonAmount.textContent = releasedGrams.toFixed(2);
         carbonBar.style.width = Math.max(12, releasedGrams * 450) + "px";
         sodaCan.style.opacity = String(1.25 - releasedGrams / 2.7);
+        sodaCan.style.transform = `rotate(${temperature / -12}deg) scale(${1 + releasedGrams / 20})`;
 
         if (temperature >= 25) {
           verdict.textContent = "A lot of carbon escapes: keep this can cold!";
