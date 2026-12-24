@@ -1,68 +1,111 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title> Pizza Math</title>
+    <title>Carbon in a Soda Can</title>
     <style>
-      .pizza {
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 700px;
+        margin: 40px auto;
+        padding: 0 20px;
+        color: #183153;
+      }
+
+      .can {
         display: inline-block;
         width: 100px;
-        height: 100px;
-        background: #f6c945;
-        border: 8px solid #c8742c;
-        border-radius: 50%;
+        height: 180px;
+        margin: 10px;
+        background: #ef6262;
+        border: 5px solid #183153;
+        border-radius: 18px 18px 12px 12px;
+        position: relative;
+        box-shadow: inset 0 8px 0 #b83232;
       }
+
+      .can::before {
+        content: "SODA";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 75px;
+        color: white;
+        font-weight: bold;
+        text-align: center;
+      }
+
       .bar {
-        height: 30 px;
-        background: #c8742c;
+        height: 30px;
+        background: #ef6262;
         border-radius: 15px;
+        max-width: 600px;
+      }
+
+      input[type="range"] {
+        width: 100%;
+      }
+
+      #result {
+        font-size: 1.5rem;
       }
     </style>
   </head>
   <body>
-    <p> I Love pizza!!</p>
-    <input type="range" id="size" min="6" max="20" value="10">
-    <p>Diameter: <span id="sizeLabel">10</span>inches</p>
-    <p>Area: <span id="area">79</span>square inches</p>
-    <p>One pizza:</p>
-    <div class="pizza" id="bigPizza"></div>
-    <p> Two 10-inch pizzas (157 square inches):</p>
-    <div class="pizza"></div>
-    <div class="pizza"></div>
-    <p>Area of one pizza:</p>
-    <div class="bar" id="oneBar" style="width: 79 px"></div>
-    <p>Area of two 10-inch pizzas:</p>
-    <div class="bar" style="width:157 px"></div>
-    <h2 id="verdict">Two pizzas win!</h2>
-    
-    <script>
-      const slider = document.getElementbyId("size");
-      const sizeLabel = document.getElementnyId("sizeLabel");
-      const area = document.getElementbyId("area");
-      const bigPizza = document.getElementbyId("bigPizza");
-      const oneBar = document.getElementbyId("oneBar");
-      const verdict = document.getElementbyId("verdict");
-      const twoArea = 2 * Math.PI * 5 * 5;
+    <h1>How much carbon leaves a soda can?</h1>
+    <p>
+      Warm soda holds less dissolved carbon dioxide, so more CO<sub>2</sub> escapes
+      when the can is opened. Move the slider to change the soda temperature.
+    </p>
 
-    slider.addEventListener("input", () => {
-      const radius = slider.value / 2;
-      sizeLabel.textContent = slider.value;
-      area.textContent = Math.round(Math.PI * radius * radius);
-      bigPizza.style.width = slider.value * 10 + "px";
-      bigPizza.style.height = slider.value * 10 + "px";
-      const oneArea = Math.PI * radius * radius;
-      oneBar.style.width = oneArea + "px";
-      if (oneArea > twoArea) {
-        verdict.textContent = "One pizza wins!";} else {verdict.textContent = "Two pizzas win!";}
-        
+    <label for="temperature">Soda temperature</label>
+    <input type="range" id="temperature" min="2" max="30" value="2">
+    <p><strong><span id="temperatureLabel">2</span>&deg;C</strong></p>
+
+    <p>Estimated CO<sub>2</sub> released:</p>
+    <p id="result"><strong><span id="carbonAmount">0.05</span> grams</strong></p>
+
+    <div class="can" id="sodaCan" title="A 355 mL soda can"></div>
+
+    <p>Carbon dioxide released</p>
+    <div class="bar" id="carbonBar" style="width: 12px"></div>
+
+    <p>
+      <small>
+        Simple classroom estimate: a 355 mL can starts with about 2.7 grams of
+        dissolved CO<sub>2</sub>; above 2&deg;C, warming is estimated to release
+        an additional 1.5% of that amount per degree.
+      </small>
+    </p>
+
+    <h2 id="verdict">Least released at this temperature</h2>
+
+    <script>
+      const slider = document.getElementById("temperature");
+      const temperatureLabel = document.getElementById("temperatureLabel");
+      const carbonAmount = document.getElementById("carbonAmount");
+      const carbonBar = document.getElementById("carbonBar");
+      const sodaCan = document.getElementById("sodaCan");
+      const verdict = document.getElementById("verdict");
+
+      slider.addEventListener("input", () => {
+        const temperature = Number(slider.value);
+        const extraReleasePercent = (temperature - 2) * 1.5;
+        const totalReleasePercent = Math.min(45, 2 + extraReleasePercent);
+        const releasedGrams = 2.7 * totalReleasePercent / 100;
+
+        temperatureLabel.textContent = temperature;
+        carbonAmount.textContent = releasedGrams.toFixed(2);
+        carbonBar.style.width = Math.max(12, releasedGrams * 450) + "px";
+        sodaCan.style.opacity = String(1.25 - releasedGrams / 2.7);
+
+        if (temperature >= 25) {
+          verdict.textContent = "A lot of carbon escapes: keep this can cold!";
+        } else if (temperature >= 15) {
+          verdict.textContent = "More carbon escapes as the can warms";
+        } else {
+          verdict.textContent = "Least released at this temperature";
+        }
       });
     </script>
   </body>
-
-
-
-
-
-
-
-  
 </html>
